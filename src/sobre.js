@@ -1,5 +1,5 @@
 // Seção "Sobre mim": foto (placeholder), texto de apresentação e citação.
-const base = import.meta.env.BASE_URL
+const base = import.meta.env.BASE_URL;
 
 export function sobre() {
   return `
@@ -30,11 +30,11 @@ export function sobre() {
       </p>
 
       <blockquote class="about__quote">
-        Nunca dois roteiros iguais, porque nenhum viajante é igual ao outro.
+        Fausto Ramos
       </blockquote>
     </div>
 
   </div>
 </section>
-`
+`;
 }
