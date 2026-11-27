@@ -56,17 +56,30 @@ h3 {
 }
 
 /* ---- Estruturas reutilizáveis ---- */
-.container { width: 100%; max-width: var(--max-largura); margin: 0 auto; padding: 0 1.5rem; }
-.container--narrow { max-width: 680px; }
-.center { text-align: center; }
+.container {
+  width: 100%;
+  max-width: var(--max-largura);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.container--narrow {
+  max-width: 680px;
+}
+.center {
+  text-align: center;
+}
 
-.section { padding: var(--espaco-secao) 0; }
-.section--alt { background: var(--cinza-claro); }
+.section {
+  padding: var(--espaco-secao) 0;
+}
+.section--alt {
+  background: var(--cinza-claro);
+}
 
 .eyebrow {
   font-weight: 300;
-  font-size: .72rem;
-  letter-spacing: .28em;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--cinza-medio);
   margin-bottom: 1rem;
@@ -80,7 +93,10 @@ h3 {
   margin-bottom: 1.5rem;
 }
 
-.lead { color: var(--cinza-medio); margin-bottom: 2.5rem; }
+.lead {
+  color: var(--cinza-medio);
+  margin-bottom: 2.5rem;
+}
 
 /* Espaço reservado para fotos: troque por <img> quando tiver as imagens */
 .placeholder {
@@ -89,8 +105,8 @@ h3 {
   width: 100%;
   background: var(--cinza-linha);
   color: var(--cinza-medio);
-  font-size: .72rem;
-  letter-spacing: .28em;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
 }
 
@@ -103,34 +119,47 @@ h3 {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 4.5rem 1rem 3.5rem;
+  padding: 1.5rem 1rem 3.5rem;
   /* Gradiente radial suave + textura de grão */
   background-color: var(--branco);
   background-image:
-    radial-gradient(ellipse 70% 60% at 50% 48%,
-      rgba(138,138,138,.055) 0%,
-      rgba(138,138,138,.022) 45%,
-      rgba(255,255,255,0) 78%),
+    radial-gradient(
+      ellipse 70% 60% at 50% 48%,
+      rgba(138, 138, 138, 0.055) 0%,
+      rgba(138, 138, 138, 0.022) 45%,
+      rgba(255, 255, 255, 0) 78%
+    ),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
   background-repeat: no-repeat, repeat;
-  background-size: 100% 100%, 220px 220px;
+  background-size:
+    100% 100%,
+    220px 220px;
+}
+
+/* A marca.png é quadrada e tem muita margem em volta do desenho.
+   aspect-ratio + object-fit cortam as sobras de cima e de baixo;
+   multiply faz o fundo quase branco da imagem sumir no fundo do hero */
+.hero__logo {
+  width: min(440px, 100%);
+  aspect-ratio: 10 / 5;
+  object-fit: cover;
+  object-position: 50% 42%;
+  mix-blend-mode: multiply;
 }
 
 .hero__marca {
   font-size: clamp(2.6rem, 8vw, 4.5rem);
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
   color: var(--grafite);
 }
 
 .hero__sub {
-  margin-top: .75rem;
-  font-size: .78rem;
-  letter-spacing: .36em;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
   color: var(--cinza-medio);
 }
-
-
 
 /* ==========================================================================
    1. SOBRE MIM
@@ -152,16 +181,23 @@ h3 {
   padding: 8px;
   flex-shrink: 0;
 }
-.about__photo-wrap .placeholder { height: 100%; }
+.about__photo-wrap .placeholder {
+  height: 100%;
+}
 .about__photo {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
   filter: grayscale(15%);
 }
 
-.about__text p + p { margin-top: 1rem; }
-.about__text p { color: var(--grafite); }
+.about__text p + p {
+  margin-top: 1rem;
+}
+.about__text p {
+  color: var(--grafite);
+}
 
 /* Citação de destaque: serifada, itálica, com um fio vertical */
 .about__quote {
@@ -180,8 +216,14 @@ h3 {
 /* ==========================================================================
    2. DESTINOS (carrossel)
    ========================================================================== */
-.gallery { position: relative; margin-top: 3.5rem; padding: 0 1.5rem; }
-.gallery .swiper { overflow: hidden; }
+.gallery {
+  position: relative;
+  margin-top: 3.5rem;
+  padding: 0 1.5rem;
+}
+.gallery .swiper {
+  overflow: hidden;
+}
 
 .card {
   position: relative;
@@ -197,16 +239,23 @@ h3 {
 }
 .card img {
   object-fit: cover;
-  transition: transform .8s cubic-bezier(.22,.61,.36,1);
+  transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.card:hover img { transform: scale(1.03); }
+.card:hover img {
+  transform: scale(1.03);
+}
 
 /* Gradiente escuro só na base do card, para o nome do lugar */
 .card__caption {
   position: absolute;
   inset: auto 0 0 0;
   padding: 3.5rem 1.5rem 1.4rem;
-  background: linear-gradient(to top, rgba(20,20,20,.82), rgba(20,20,20,.35) 55%, rgba(20,20,20,0));
+  background: linear-gradient(
+    to top,
+    rgba(20, 20, 20, 0.82),
+    rgba(20, 20, 20, 0.35) 55%,
+    rgba(20, 20, 20, 0)
+  );
   color: #fff;
 }
 .card__caption h3 {
@@ -218,42 +267,67 @@ h3 {
 
 /* Dots finos */
 .gallery__dots {
-  display: flex; justify-content: center; gap: .55rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
   margin-top: 2rem;
 }
 .gallery__dots .swiper-pagination-bullet {
-  width: 22px; height: 1px;
+  width: 22px;
+  height: 1px;
   border-radius: 0;
   background: var(--cinza-medio);
-  opacity: .4;
-  transition: opacity .3s ease, background .3s ease;
+  opacity: 0.4;
+  transition:
+    opacity 0.3s ease,
+    background 0.3s ease;
   margin: 0 !important;
 }
-.gallery__dots .swiper-pagination-bullet-active { opacity: 1; background: var(--grafite); }
+.gallery__dots .swiper-pagination-bullet-active {
+  opacity: 1;
+  background: var(--grafite);
+}
 
 /* Setas (somente desktop) */
 .nav-arrow {
   display: none;
-  position: absolute; top: 42%;
-  width: 44px; height: 44px;
+  position: absolute;
+  top: 42%;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--cinza-medio);
   border-radius: 50%;
-  background: rgba(255,255,255,.85);
+  background: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   z-index: 5;
-  transition: border-color .3s ease, background .3s ease;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
 }
 .nav-arrow::before {
   content: "";
-  position: absolute; top: 50%; left: 50%;
-  width: 8px; height: 8px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
   border-top: 1px solid var(--grafite);
   border-right: 1px solid var(--grafite);
 }
-.nav-arrow--next::before { transform: translate(-65%, -50%) rotate(45deg); }
-.nav-arrow--prev::before { transform: translate(-35%, -50%) rotate(-135deg); }
-.nav-arrow:hover { background: #fff; border-color: var(--grafite); }
-.nav-arrow.swiper-button-disabled { opacity: .25; cursor: default; }
+.nav-arrow--next::before {
+  transform: translate(-65%, -50%) rotate(45deg);
+}
+.nav-arrow--prev::before {
+  transform: translate(-35%, -50%) rotate(-135deg);
+}
+.nav-arrow:hover {
+  background: #fff;
+  border-color: var(--grafite);
+}
+.nav-arrow.swiper-button-disabled {
+  opacity: 0.25;
+  cursor: default;
+}
 
 /* ==========================================================================
    3. CONTATO E RODAPÉ
@@ -263,15 +337,37 @@ h3 {
   display: inline-block;
   line-height: 0;
   border-radius: 50%;
-  transition: transform .3s ease, filter .3s ease;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
 }
-.btn-whats svg { width: 56px; height: 56px; display: block; }
-.btn-whats:hover { transform: translateY(-2px); filter: brightness(1.06); }
-.btn-whats:focus-visible { outline: 2px solid var(--grafite); outline-offset: 6px; }
+.btn-whats svg {
+  width: 56px;
+  height: 56px;
+  display: block;
+}
+.btn-whats:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.btn-whats:focus-visible {
+  outline: 2px solid var(--grafite);
+  outline-offset: 6px;
+}
 
-.contact__mail { margin-top: 2rem; color: var(--cinza-medio); font-size: .95rem; }
-.contact__mail a { color: var(--cinza-medio); text-decoration: none; border-bottom: 1px solid var(--cinza-linha); }
-.contact__mail a:hover { color: var(--grafite); }
+.contact__mail {
+  margin-top: 2rem;
+  color: var(--cinza-medio);
+  font-size: 0.95rem;
+}
+.contact__mail a {
+  color: var(--cinza-medio);
+  text-decoration: none;
+  border-bottom: 1px solid var(--cinza-linha);
+}
+.contact__mail a:hover {
+  color: var(--grafite);
+}
 
 .footer {
   padding: 3.5rem 1.5rem;
@@ -279,23 +375,44 @@ h3 {
   border-top: 1px solid var(--cinza-linha);
   background: var(--branco);
 }
-.footer p { font-size: .75rem; letter-spacing: .1em; color: var(--cinza-medio); }
+.footer p {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--cinza-medio);
+}
 
 /* ==========================================================================
    Animação suave de entrada no scroll
    ========================================================================== */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* ==========================================================================
    Media queries (mobile-first)
    ========================================================================== */
 @media (min-width: 768px) {
-  :root { --espaco-secao: 4.25rem; }
+  :root {
+    --espaco-secao: 4.25rem;
+  }
 
   /* Texto contornando a foto: float à direita; flow-root contém o float */
   .about {
@@ -306,15 +423,25 @@ h3 {
   .about__photo-wrap {
     float: right;
     width: 340px;
-    margin: .5rem 0 1.5rem 3rem;
+    margin: 0.5rem 0 1.5rem 3rem;
   }
 
-  .card__caption { padding: 4.5rem 2rem 1.8rem; }
-  .card__caption h3 { font-size: 2rem; }
+  .card__caption {
+    padding: 4.5rem 2rem 1.8rem;
+  }
+  .card__caption h3 {
+    font-size: 2rem;
+  }
 }
 
 @media (min-width: 1024px) {
-  .nav-arrow { display: block; }
-  .nav-arrow--prev { left: .5rem; }
-  .nav-arrow--next { right: .5rem; }
+  .nav-arrow {
+    display: block;
+  }
+  .nav-arrow--prev {
+    left: 0.5rem;
+  }
+  .nav-arrow--next {
+    right: 0.5rem;
+  }
 }

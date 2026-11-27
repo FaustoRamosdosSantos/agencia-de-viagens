@@ -1,10 +1,10 @@
 // Seção "Contato" (WhatsApp e e-mail) e o rodapé.
 // Troque os dois valores abaixo pelos contatos reais.
-const whatsapp = 'https://wa.me/5500000000000'
-const email = 'seu.email@exemplo.com'
+const whatsapp = "https://wa.me/5511916854747";
+const email = "fausto.brian@gmail.com";
 
 export function contato() {
-  const ano = new Date().getFullYear()
+  const ano = new Date().getFullYear();
 
   return `
 <section class="section section--alt center" id="contato">
@@ -32,5 +32,5 @@ export function contato() {
 <footer class="footer">
   <p>© ${ano} Fausto Ramos · Todos os direitos reservados</p>
 </footer>
-`
+`;
 }

@@ -1,11 +1,12 @@
-// Menu sanduíche (botão redondo + painel lateral) e o hero com a marca.
-// O comportamento do menu (abrir/fechar) fica em comportamentos.js.
+// Hero: topo do site, com o logo e o nome da agência.
+const base = import.meta.env.BASE_URL;
+
 export function hero() {
   return `
-<!-- ===== HERO: marca em texto (no lugar do logo) ===== -->
+<!-- ===== HERO: logo e nome ===== -->
 <header class="hero" id="topo">
-  <h1 class="hero__marca">Fausto Ramos</h1>
-  <p class="hero__sub">Viagens &amp; Turismo</p>
+  <img class="hero__logo" src="${base}marca.png" alt="" width="1254" height="1254" />
+    <p class="hero__sub">Viagens &amp; Turismo</p>
 </header>
-`
+`;
 }
