@@ -445,3 +445,91 @@ h3 {
     right: 0.5rem;
   }
 }
+
+/* ==========================================================================
+   Modal de aviso
+   ========================================================================== */
+.modal {
+  margin: auto; /* centraliza, porque o reset zerou as margens */
+  width: min(520px, calc(100% - 2rem));
+  padding: 2rem;
+  background: var(--branco);
+  color: var(--grafite);
+  border: none;
+  border-radius: 16px;
+}
+
+/* Fundo escurecido atrás do modal */
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.modal p {
+  margin-top: 1rem;
+}
+
+.modal__acoes {
+  display: flex;
+  flex-wrap: wrap; /* no celular, os itens passam para a linha de baixo */
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Os links e o botão têm o mesmo tamanho e formato */
+.modal__acoes a,
+.modal__fechar {
+  padding: 0.6rem 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border: none;
+  border-radius: 8px;
+}
+
+.modal__acoes a {
+  color: var(--grafite);
+  text-decoration: none;
+}
+
+/* Destaque em amarelo no link do site da cliente (o primeiro da lista) */
+.modal__acoes a:first-child {
+  background: #f2b134;
+  color: #1f1f1f;
+}
+
+.modal__fechar {
+  color: var(--branco);
+  background: var(--grafite);
+  cursor: pointer;
+}
+
+/* "Ver o código" ganha um fundo cinza com o mouse ou o teclado */
+.modal__acoes a:hover,
+.modal__acoes a:focus-visible {
+  background: var(--cinza-linha);
+}
+
+/* O amarelo e o botão Fechar mudam de tom */
+.modal__acoes a:first-child:hover,
+.modal__acoes a:first-child:focus-visible {
+  background: #dd9a16;
+}
+
+.modal__fechar:hover,
+.modal__fechar:focus-visible {
+  background: #2b2b2b;
+}
+
+/* Sem contorno: a mudança de fundo mostra onde está o foco */
+.modal__acoes a:focus-visible,
+.modal__fechar:focus-visible {
+  outline: none;
+}
